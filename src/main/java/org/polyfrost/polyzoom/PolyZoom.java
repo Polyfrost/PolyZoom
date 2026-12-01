@@ -88,8 +88,8 @@ public class PolyZoom implements ClientModInitializer {
 		return (float) (smoother / (config.cinematicCamera / 100.0));
 	}
 
-	public float relativeSensitivity(float sensitivity) {
-		return (float) (sensitivity / ZoomHelper.lerp(config.relativeSensitivity / 100.0, 1.0, divisor));
+	public float relativeSensitivity(float multiplier) {
+		return (float) (multiplier / ZoomHelper.lerp(config.relativeSensitivity / 100.0, 1.0, divisor));
 	}
 
 	public float relativeViewBobbing(float bob) {

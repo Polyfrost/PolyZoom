@@ -29,7 +29,7 @@ public class GameRendererMixin {
 		return og || PolyZoom.instance().useCinematicCamera();
 	}
 
-	@ModifyExpressionValue(method = {"render(FJ)V", "tick"}, at = @At(value = "FIELD", target = "Lnet/minecraft/client/options/GameOptions;mouseSensitivity:F", opcode = Opcodes.GETFIELD))
+	@ModifyExpressionValue(method = {"render(FJ)V", "tick"}, at = @At(value = "CONSTANT", args = "floatValue=8.0F"))
 	private float pz$relativeSensitivity(float og) {
 		return PolyZoom.instance().relativeSensitivity(og);
 	}
