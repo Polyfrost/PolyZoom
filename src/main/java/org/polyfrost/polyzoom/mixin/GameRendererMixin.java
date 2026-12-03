@@ -2,6 +2,8 @@ package org.polyfrost.polyzoom.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 import org.objectweb.asm.Opcodes;
 import org.polyfrost.polyzoom.PolyZoom;
@@ -12,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.living.player.LocalClientPlayerEntity;
 import net.minecraft.client.render.GameRenderer;
 
 @Mixin(GameRenderer.class)
@@ -29,8 +32,13 @@ public class GameRendererMixin {
 		return og || PolyZoom.instance().useCinematicCamera();
 	}
 
-	@ModifyExpressionValue(method = {"render(FJ)V", "tick"}, at = @At(value = "CONSTANT", args = "floatValue=8.0F"))
-	private float pz$relativeSensitivity(float og) {
+	@WrapOperation(method = "render(FJ)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/living/player/LocalClientPlayerEntity;updateLocalPlayerCamera(FF)V"))
+	private void pz$relativeSensitivity(LocalClientPlayerEntity player, float yaw, float pitch, Operation<Void> original) {
+		original.call(player, PolyZoom.instance().relativeSensitivity(yaw), PolyZoom.instance().relativeSensitivity(pitch));
+	}
+
+	@ModifyExpressionValue(method = "tick", at = @At(value = "CONSTANT", args = "floatValue=8.0F"))
+	private float pz$relativeCinematicSmoothing(float og) {
 		return PolyZoom.instance().relativeSensitivity(og);
 	}
 
