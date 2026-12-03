@@ -32,14 +32,19 @@ public class GameRendererMixin {
 		return og || PolyZoom.instance().useCinematicCamera();
 	}
 
-	@WrapOperation(method = "render(FJ)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/living/player/LocalClientPlayerEntity;updateLocalPlayerCamera(FF)V"))
-	private void pz$relativeSensitivity(LocalClientPlayerEntity player, float yaw, float pitch, Operation<Void> original) {
-		original.call(player, PolyZoom.instance().relativeSensitivity(yaw), PolyZoom.instance().relativeSensitivity(pitch));
+	@ModifyExpressionValue(method = "tick", at = @At(value = "CONSTANT", args = "floatValue=8.0F"))
+	private float pz$relativeSensitivity(float og) {
+		return PolyZoom.instance().relativeSensitivity(og);
 	}
 
-	@ModifyExpressionValue(method = "tick", at = @At(value = "CONSTANT", args = "floatValue=8.0F"))
-	private float pz$relativeCinematicSmoothing(float og) {
-		return PolyZoom.instance().relativeSensitivity(og);
+	@ModifyExpressionValue(method = "render(FJ)V", at = @At(value = "CONSTANT", args = "floatValue=8.0F"))
+	private float pz$relativeSmoothSensitivity(float og) {
+		return this.minecraft.options.smoothCamera || PolyZoom.instance().useCinematicCamera() ? PolyZoom.instance().relativeSensitivity(og) : og;
+	}
+
+	@WrapOperation(method = "render(FJ)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/living/player/LocalClientPlayerEntity;updateLocalPlayerCamera(FF)V", ordinal = 1))
+	private void pz$relativeRawSensitivity(LocalClientPlayerEntity player, float yaw, float pitch, Operation<Void> original) {
+		original.call(player, PolyZoom.instance().relativeSensitivity(yaw), PolyZoom.instance().relativeSensitivity(pitch));
 	}
 
 	@ModifyArg(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/util/SmoothUtil;smooth(FF)F"), index = 1)
