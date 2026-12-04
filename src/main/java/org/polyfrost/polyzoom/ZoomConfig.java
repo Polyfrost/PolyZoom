@@ -8,9 +8,12 @@ import org.polyfrost.oneconfig.api.config.v1.annotations.Include;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Slider;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch;
 
+import java.util.Arrays;
+import java.util.List;
+
 public class ZoomConfig extends Config {
 
-	@Switch(title = "Global Mod Toggle", description = "Toggle all mod features on or off.")
+	@Switch(title = "Enabled", description = "Toggle all mod features on or off.")
 	public boolean modEnabled = true;
 
 	@Dropdown(title = "Zoom Key Behaviour", subcategory = "Keybinds", options = {"hold", "toggle"})
@@ -56,10 +59,10 @@ public class ZoomConfig extends Config {
 	@Slider(title = "Scroll Zoom Smoothness", subcategory = "Scrolling", min = 0, max = 100)
 	public int scrollZoomSmoothness = 70;
 
-	@Slider(title = "Relative Sensitivity", description = "How much mouse sensitivity scales down with zoom.", subcategory = "Camera", min = 0, max = 100)
+	@Slider(title = "Lower Mouse Speed While Zoomed (%)", description = "How much mouse sensitivity scales down with zoom.", subcategory = "Camera", min = 0, max = 100)
 	public int relativeSensitivity = 100;
 
-	@Switch(title = "Relative View Bobbing", description = "Scale view bobbing down with zoom.", subcategory = "Camera")
+	@Switch(title = "Less View Bobbing While Zoomed", description = "Scale view bobbing down with zoom.", subcategory = "Camera")
 	public boolean relativeViewBobbing = true;
 
 	@Slider(title = "Cinematic Camera", description = "Amount of cinematic camera smoothing while zooming. 0 disables it.", subcategory = "Camera", min = 0, max = 100)
@@ -68,10 +71,10 @@ public class ZoomConfig extends Config {
 	@Slider(title = "Secondary Zoom Amount", subcategory = "Secondary Zoom", min = 1, max = 50)
 	public int secondaryZoomAmount = 4;
 
-	@Slider(title = "Secondary Zoom In Time", subcategory = "Secondary Zoom", min = 0, max = 30, step = 0.5f)
+	@Slider(title = "Secondary Zoom In Time (seconds)", subcategory = "Secondary Zoom", min = 0, max = 30, step = 0.5f)
 	public double secondaryZoomInTime = 10.0;
 
-	@Slider(title = "Secondary Zoom Out Time", subcategory = "Secondary Zoom", min = 0, max = 30, step = 0.5f)
+	@Slider(title = "Secondary Zoom Out Time (seconds)", subcategory = "Secondary Zoom", min = 0, max = 30, step = 0.5f)
 	public double secondaryZoomOutTime = 1.0;
 
 	@Switch(title = "Hide HUD On Secondary Zoom", subcategory = "Secondary Zoom")
@@ -81,6 +84,12 @@ public class ZoomConfig extends Config {
 	@SuppressWarnings("unused") @Include public String spyglassBehaviour = "combine";
 	@SuppressWarnings("unused") @Include public String spyglassOverlayVisibility = "holding";
 	@SuppressWarnings("unused") @Include public String spyglassSoundBehaviour = "with_overlay";
+
+	private static final List<String> TRANSITION_LABELS = Arrays.asList("Instant", "Steady",
+		"Slow start (gentle)", "Slow end (gentle)", "Smooth (gentle)",
+		"Slow start (medium)", "Slow end (medium)", "Smooth (medium)",
+		"Slow start (strong)", "Slow end (strong)", "Smooth (strong)",
+		"Slow start (sharp)", "Slow end (sharp)", "Smooth (sharp)");
 
 	private final KeybindConfig keybinds;
 
@@ -100,6 +109,11 @@ public class ZoomConfig extends Config {
 	protected void initialize(boolean byConfigManager) {
 		super.initialize(byConfigManager);
 		if (tree == null) return;
+		for (String id : new String[]{"zoomInTransition", "zoomOutTransition"}) {
+			Property<?> transition = getProperty(id);
+			transition.addMetadata("optionValues", transition.getMetadata("options"));
+			transition.addMetadata("optionLabels", TRANSITION_LABELS);
+		}
 		Property<Boolean> toggle = Property.recast(getProperty("modEnabled"));
 		tree.onAllProps((id, option) -> {
 			if (option != toggle) option.addDisplayCondition(toggle, false);
