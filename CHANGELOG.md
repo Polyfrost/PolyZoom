@@ -47,6 +47,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.2] - 2026-10-09
 
+### Added
+
+- You can now scroll out of initial zoom to normal FOV (#4)
+
+### Fixed
+
+- Fixed the hand glitching out when pressing the zoom key (#3)
+
 ## [1.0.1] - 2026-10-02
 
 ### Fixed
