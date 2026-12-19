@@ -55,7 +55,7 @@ public class PolyZoom implements ClientModInitializer {
 	}
 
 	public void tick() {
-		if (!config.modEnabled) {
+		if (!ZoomToggle.enabled()) {
 			zooming = secondaryZooming = false;
 			scrollSteps = 0;
 		}
