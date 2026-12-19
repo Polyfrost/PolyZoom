@@ -47,9 +47,6 @@ public class ZoomConfig extends Config {
 	@Switch(title = "Scroll Zoom", description = "Scroll while zooming to zoom further.", subcategory = "Scrolling")
 	public boolean scrollZoom = true;
 
-	@Switch(title = "Keybind Scrolling", description = "Use the Zoom In/Out keys instead of the scroll wheel.", subcategory = "Scrolling")
-	public boolean keybindScrolling = false;
-
 	@Slider(title = "Scroll Step Count", description = "How many scroll steps are available.", subcategory = "Scrolling", min = 0, max = 50)
 	public int scrollStepCount = 10;
 
@@ -85,7 +82,7 @@ public class ZoomConfig extends Config {
 	@SuppressWarnings("unused") @Include public String spyglassOverlayVisibility = "holding";
 	@SuppressWarnings("unused") @Include public String spyglassSoundBehaviour = "with_overlay";
 
-	private final KeybindConfig keybinds;
+	final KeybindConfig keybinds;
 
 	public ZoomConfig(KeybindConfig keybinds) {
 		super("zoomify.json", null, "PolyZoom", Category.QOL);
@@ -95,12 +92,16 @@ public class ZoomConfig extends Config {
 	@Override
 	protected Tree makeTree() {
 		Tree tree = super.makeTree();
-		if (tree != null) keybinds.addViews(tree);
+		if (tree == null) return null;
+		keybinds.addViews(tree);
+		// views are added at the end, so move these after them to keep Keybind Scrolling under Scroll Zoom
+		for (String id : new String[]{"scrollStepCount", "zoomPerStep", "scrollZoomSmoothness"}) tree.put(tree.remove(id));
 		return tree;
 	}
 
 	@Override
 	protected void onInitialized(Tree tree) {
+		keybinds.viewsLoaded();
 		pending = null;
 		if (tree.get(OLD_SWITCH) instanceof Property<?> old) {
 			if (Boolean.FALSE.equals(old.get())) {
