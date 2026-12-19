@@ -1,2 +1,2 @@
-## 1.0.4
-- Fixed relative sensitivity not slowing the camera in proportion to zoom
+## 1.0.5
+- Fixed the on/off switch and Keybind Scrolling resetting after playing modern Zoomify
