@@ -4,6 +4,7 @@ plugins {
     id("net.fabricmc.fabric-loom-remap") version("1.19.+")
     id("ploceus") version("1.19.+")
     id("net.ltgt.errorprone") version("5.1.1")
+    id("me.modmuss50.mod-publish-plugin") version("2.2.1")
 }
 
 group = "org.polyfrost"
@@ -56,6 +57,37 @@ tasks.processResources {
 
     filesMatching("fabric.mod.json") {
         expand("version" to v, "oneconfig_version" to oc)
+    }
+}
+
+val modrinthToken = listOf("oneconfig.publish.modrinth.token", "publish.modrinth.token", "modrinth.token")
+    .firstNotNullOfOrNull { findProperty(it) }?.toString()?.takeIf { it.isNotBlank() }
+
+val currentChangelog = "mod_version"().let { changelogVersion ->
+    providers.fileContents(layout.projectDirectory.file("CHANGELOG.md")).asText.map { text ->
+        val lines = text.lines()
+        val start = lines.indexOfFirst { it.trimEnd() == "## $changelogVersion" }
+        if (start < 0) throw GradleException("CHANGELOG.md has no section for $changelogVersion.")
+        val end = (start + 1 until lines.size).firstOrNull { lines[it].startsWith("#") } ?: lines.size
+        lines.subList(start + 1, end).joinToString("\n").trim()
+            .ifEmpty { throw GradleException("CHANGELOG.md section for $changelogVersion is empty.") }
+    }
+}
+
+publishMods {
+    file = tasks.remapJar.flatMap { it.archiveFile }
+    displayName = project.version.toString()
+    version = project.version.toString()
+    changelog = currentChangelog
+    type = STABLE
+    modLoaders.add("ornithe")
+    dryRun = modrinthToken == null
+
+    modrinth {
+        projectId = "KRkUREPv"
+        accessToken = modrinthToken.orEmpty()
+        minecraftVersions.add("minecraft_version"())
+        requires("oneconfig")
     }
 }
 
