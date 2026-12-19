@@ -45,6 +45,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added global mod toggle support
 
+### Changed
+
+- Options are now greyed out while the mod is disabled
+
 ## [1.0.2] - 2026-10-09
 
 ### Added
@@ -57,6 +61,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.1] - 2026-10-02
 
+### Added
+
+- Added the keybinds to the config page
+
 ### Fixed
 
 - Fixed hand bobbing glitching out during Zoom transition
@@ -64,3 +72,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed duplicated mod card in OneConfig UI
 
 ## [1.0.0] - 2026-09-03
+
+### Added
+
+- Initial release
