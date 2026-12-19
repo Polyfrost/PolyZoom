@@ -82,7 +82,7 @@ public class KeybindConfig extends Config {
 		Path file = ConfigManager.active().getFolder().resolve(id);
 		if (!Files.exists(file)) return false;
 		try (Reader reader = Files.newBufferedReader(file)) {
-			JsonElement json = new JsonParser().parse(reader);
+			JsonElement json = JsonParser.parseReader(reader);
 			return json.isJsonObject() && json.getAsJsonObject().has(key);
 		} catch (Exception e) {
 			return true;

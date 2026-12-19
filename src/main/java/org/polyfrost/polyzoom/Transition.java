@@ -28,6 +28,8 @@ public enum Transition {
 		}
 	}
 
+	// every curve is a stateless lambda, so the constants never change
+	@SuppressWarnings("ImmutableEnumChecker")
 	private final DoubleUnaryOperator forward, backward;
 
 	Transition(DoubleUnaryOperator forward) {
@@ -60,9 +62,16 @@ public enum Transition {
 	}
 
 	public Transition opposite() {
-		if (name().startsWith("EASE_IN_OUT")) return this;
-		if (name().startsWith("EASE_IN_")) return values()[ordinal() + 1];
-		if (name().startsWith("EASE_OUT_")) return values()[ordinal() - 1];
-		return this;
+		return switch (this) {
+			case EASE_IN_SINE -> EASE_OUT_SINE;
+			case EASE_OUT_SINE -> EASE_IN_SINE;
+			case EASE_IN_QUAD -> EASE_OUT_QUAD;
+			case EASE_OUT_QUAD -> EASE_IN_QUAD;
+			case EASE_IN_CUBIC -> EASE_OUT_CUBIC;
+			case EASE_OUT_CUBIC -> EASE_IN_CUBIC;
+			case EASE_IN_EXP -> EASE_OUT_EXP;
+			case EASE_OUT_EXP -> EASE_IN_EXP;
+			default -> this;
+		};
 	}
 }

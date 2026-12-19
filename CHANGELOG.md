@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Raised the minimum OneConfig version to 1.12.1
+- Raised the minimum Fabric Loader version to 0.19.5
+- Declared the supported Minecraft version, so Fabric Loader shows an error on other versions instead of the game crashing
 
 ## [1.0.6] - 2026-12-21
 

@@ -3,7 +3,7 @@ package org.polyfrost.polyzoom;
 import java.util.Objects;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.minecraft.client.render.world.WorldRenderer;
+import net.minecraft.client.renderer.LevelRenderer;
 
 public class PolyZoom implements ClientModInitializer {
 	private static PolyZoom instance;
@@ -64,7 +64,7 @@ public class PolyZoom implements ClientModInitializer {
 		secondaryZoom.tick(secondaryZooming, scrollSteps, 0.05);
 	}
 
-	public float zoomFov(float fov, float tickDelta, boolean worldPass, WorldRenderer worldRenderer) {
+	public float zoomFov(float fov, float tickDelta, boolean worldPass, LevelRenderer levelRenderer) {
 		if (!zooming) {
 			if (!config.retainZoomSteps) scrollSteps = 0;
 			zoom.reset();
@@ -74,7 +74,7 @@ public class PolyZoom implements ClientModInitializer {
 		if (!worldPass) return config.affectHandFov ? (float) (fov / divisor) : fov;
 		if (divisor != lastWorldDivisor) {
 			lastWorldDivisor = divisor;
-			worldRenderer.onViewChanged();
+			levelRenderer.onViewChanged();
 		}
 		return (float) (fov / divisor);
 	}

@@ -91,9 +91,9 @@ public class ZoomConfig extends Config {
 	public boolean secondaryHideHUDOnZoom = true;
 
 	// passthrough options
-	@SuppressWarnings("unused") @Include public String spyglassBehaviour = "combine";
-	@SuppressWarnings("unused") @Include public String spyglassOverlayVisibility = "holding";
-	@SuppressWarnings("unused") @Include public String spyglassSoundBehaviour = "with_overlay";
+	@Include public String spyglassBehaviour = "combine";
+	@Include public String spyglassOverlayVisibility = "holding";
+	@Include public String spyglassSoundBehaviour = "with_overlay";
 
 	final KeybindConfig keybinds;
 
