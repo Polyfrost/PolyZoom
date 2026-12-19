@@ -15,6 +15,9 @@
   "entrypoints": {
     "client": [
       "org.polyfrost.polyzoom.PolyZoom"
+    ],
+    "oneconfig:toggle": [
+      "org.polyfrost.polyzoom.ZoomToggle"
     ]
   },
   "license": "GPL-3.0-or-later",

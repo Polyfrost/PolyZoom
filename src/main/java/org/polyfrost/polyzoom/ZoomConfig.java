@@ -1,17 +1,20 @@
 package org.polyfrost.polyzoom;
 
 import org.polyfrost.oneconfig.api.config.v1.Config;
+import org.polyfrost.oneconfig.api.config.v1.ConfigManager;
 import org.polyfrost.oneconfig.api.config.v1.Property;
 import org.polyfrost.oneconfig.api.config.v1.Tree;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Dropdown;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Include;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Slider;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch;
+import org.polyfrost.oneconfig.api.ui.v1.ModToggles;
 
 public class ZoomConfig extends Config {
-
-	@Switch(title = "Global Mod Toggle", description = "Toggle all mod features on or off.")
-	public boolean modEnabled = true;
+	private static final String OLD_SWITCH = "modEnabled";
+	// set while an old "modEnabled": false is still in zoomify.json, waiting to be moved over to ZoomToggle
+	private static ZoomConfig pending;
+	private static boolean toggleReady;
 
 	@Dropdown(title = "Zoom Key Behaviour", subcategory = "Keybinds", options = {"hold", "toggle"})
 	public String zoomKeyBehaviour = "hold";
@@ -97,12 +100,26 @@ public class ZoomConfig extends Config {
 	}
 
 	@Override
-	protected void initialize(boolean byConfigManager) {
-		super.initialize(byConfigManager);
-		if (tree == null) return;
-		Property<Boolean> toggle = Property.recast(getProperty("modEnabled"));
-		tree.onAllProps((id, option) -> {
-			if (option != toggle) option.addDisplayCondition(toggle, false);
-		});
+	protected void onInitialized(Tree tree) {
+		pending = null;
+		if (tree.get(OLD_SWITCH) instanceof Property<?> old) {
+			if (Boolean.FALSE.equals(old.get())) {
+				pending = this;
+			} else {
+				tree.remove(OLD_SWITCH);
+				save();
+			}
+		}
+		// on a profile switch the new profile's toggles load after this, so ZoomToggle migrates once they have
+		if (!ConfigManager.isRebindingProfiles()) migrateEnabled(false);
+	}
+
+	static synchronized void migrateEnabled(boolean fromToggle) {
+		if (fromToggle) toggleReady = true;
+		if (!toggleReady || pending == null) return;
+		ModToggles.setEnabled(ZoomToggle.KEY, false);
+		pending.tree.remove(OLD_SWITCH);
+		pending.save();
+		pending = null;
 	}
 }
