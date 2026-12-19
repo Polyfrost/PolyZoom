@@ -49,7 +49,7 @@ public class PolyZoom implements ClientModInitializer {
 	}
 
 	public int consumeScroll(int dWheel) {
-		if (dWheel == 0 || !zooming || !config.scrollZoom || config.keybindScrolling) return dWheel;
+		if (dWheel == 0 || !zooming || !config.scrollZoom || config.keybinds.keybindScrolling) return dWheel;
 		addScrollStep(dWheel > 0 ? 1 : -1);
 		return 0;
 	}
