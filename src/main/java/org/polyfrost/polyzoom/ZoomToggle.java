@@ -10,6 +10,7 @@ public final class ZoomToggle implements ModToggle {
 	private final ModToggle shared = ModToggles.handle(KEY);
 
 	public ZoomToggle() {
+		ModToggles.register(KEY, this);
 		// OneConfig creates its toggle entrypoints only once disabled-mods is loaded, so a change made now is saved
 		ZoomConfig.migrateEnabled(true);
 		ConfigManager.addProfileChangeListener(profile -> ZoomConfig.migrateEnabled(true));
