@@ -1,14 +1,21 @@
 package org.polyfrost.polyzoom;
 
+import java.util.Map;
+
 import org.polyfrost.oneconfig.api.config.v1.Config;
 import org.polyfrost.oneconfig.api.config.v1.ConfigManager;
+import org.polyfrost.oneconfig.api.config.v1.Node;
 import org.polyfrost.oneconfig.api.config.v1.Property;
 import org.polyfrost.oneconfig.api.config.v1.Tree;
+import org.polyfrost.oneconfig.api.config.v1.annotations.Button;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Dropdown;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Include;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Slider;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch;
+import org.polyfrost.oneconfig.api.notifications.v1.Notifications;
 import org.polyfrost.oneconfig.api.ui.v1.ModToggles;
+import org.polyfrost.oneconfig.api.ui.v1.OptionWidgets;
+import org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind;
 
 public class ZoomConfig extends Config {
 	private static final String OLD_SWITCH = "modEnabled";
@@ -87,6 +94,46 @@ public class ZoomConfig extends Config {
 	public ZoomConfig(KeybindConfig keybinds) {
 		super("zoomify.json", null, "PolyZoom", Category.QOL);
 		this.keybinds = keybinds;
+	}
+
+	@Button(title = "Default", description = "Resets every setting except your keybinds.", text = "Apply Preset", subcategory = "Presets")
+	private void defaultPreset() {
+		applyPreset("Default", Map.of());
+	}
+
+	@Button(title = "OptiFine", description = "Makes PolyZoom behave like OptiFine. Replaces every setting except your keybinds.", text = "Apply Preset", subcategory = "Presets")
+	private void optifinePreset() {
+		applyPreset("OptiFine", Map.of(
+			"zoomInTransition", "instant",
+			"zoomOutTransition", "instant",
+			"scrollZoom", false,
+			"relativeSensitivity", 0,
+			"relativeViewBobbing", false,
+			"cinematicCamera", 100
+		));
+	}
+
+	@Button(title = "OK Zoomer", description = "Makes PolyZoom behave like OK Zoomer. Replaces every setting except your keybinds.", text = "Apply Preset", subcategory = "Presets")
+	private void okZoomerPreset() {
+		applyPreset("OK Zoomer", Map.of(
+			"zoomInTime", 0.25,
+			"zoomOutTime", 0.25,
+			"relativeSensitivity", 50,
+			"relativeViewBobbing", false,
+			"scrollZoomSmoothness", 25
+		));
+	}
+
+	private void applyPreset(String name, Map<String, Object> changes) {
+		for (Node node : tree.map.values()) {
+			if (!(node instanceof Property<?> property)) continue;
+			Object defaultValue = property.getMetadata("default");
+			if (defaultValue == null || defaultValue instanceof OneConfigKeybind) continue;
+			Property.<Object>recast(property).set(changes.getOrDefault(property.getID(), defaultValue));
+			OptionWidgets.refresh(property);
+		}
+		save();
+		Notifications.success("Preset Applied", "PolyZoom applied the " + name + " preset.");
 	}
 
 	@Override
