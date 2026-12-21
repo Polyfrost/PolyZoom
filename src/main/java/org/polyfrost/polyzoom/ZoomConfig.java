@@ -1,12 +1,18 @@
 package org.polyfrost.polyzoom;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Arrays;
+import java.util.Locale;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.polyfrost.oneconfig.api.config.v1.Config;
 import org.polyfrost.oneconfig.api.config.v1.ConfigManager;
 import org.polyfrost.oneconfig.api.config.v1.Node;
 import org.polyfrost.oneconfig.api.config.v1.Property;
 import org.polyfrost.oneconfig.api.config.v1.Tree;
+import org.polyfrost.oneconfig.api.config.v1.ValueFormatter;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Button;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Dropdown;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Include;
@@ -26,21 +32,21 @@ public class ZoomConfig extends Config {
 	@Dropdown(title = "Zoom Key Behaviour", subcategory = "Keybinds", options = {"hold", "toggle"})
 	public String zoomKeyBehaviour = "hold";
 
-	@Slider(title = "Initial Zoom", description = "How many times closer the initial zoom is.", subcategory = "Zoom", min = 1, max = 50)
+	@Slider(title = "Initial Zoom", description = "How many times closer the initial zoom is.", subcategory = "Zoom", min = 1, max = 50, formatter = Times.class)
 	public int initialZoom = 4;
 
-	@Slider(title = "Zoom In Time", description = "Seconds taken to reach full zoom.", subcategory = "Zoom", min = 0, max = 5, step = 0.05f)
+	@Slider(title = "Zoom In Time", description = "How long it takes to reach full zoom.", subcategory = "Zoom", min = 0, max = 5, step = 0.05f, formatter = Seconds.class)
 	public double zoomInTime = 1.0;
 
-	@Slider(title = "Zoom Out Time", description = "Seconds taken to return to normal.", subcategory = "Zoom", min = 0, max = 5, step = 0.05f)
+	@Slider(title = "Zoom Out Time", description = "How long it takes to return to normal.", subcategory = "Zoom", min = 0, max = 5, step = 0.05f, formatter = Seconds.class)
 	public double zoomOutTime = 0.5;
 
-	@Dropdown(title = "Zoom In Transition", subcategory = "Zoom", options = {"instant", "linear", "ease_in_sine", "ease_out_sine", "ease_in_out_sine", "ease_in_quad",
+	@Dropdown(title = "Zoom In Transition", description = "How the zoom speeds up and slows down. Ease Out starts fast and ends slow.", subcategory = "Zoom", options = {"instant", "linear", "ease_in_sine", "ease_out_sine", "ease_in_out_sine", "ease_in_quad",
 		"ease_out_quad", "ease_in_out_quad", "ease_in_cubic", "ease_out_cubic", "ease_in_out_cubic",
 		"ease_in_exp", "ease_out_exp", "ease_in_out_exp"})
 	public String zoomInTransition = "ease_out_exp";
 
-	@Dropdown(title = "Zoom Out Transition", subcategory = "Zoom", options = {"instant", "linear", "ease_in_sine", "ease_out_sine", "ease_in_out_sine", "ease_in_quad",
+	@Dropdown(title = "Zoom Out Transition", description = "How the zoom speeds up and slows down. Ease Out starts fast and ends slow.", subcategory = "Zoom", options = {"instant", "linear", "ease_in_sine", "ease_out_sine", "ease_in_out_sine", "ease_in_quad",
 		"ease_out_quad", "ease_in_out_quad", "ease_in_cubic", "ease_out_cubic", "ease_in_out_cubic",
 		"ease_in_exp", "ease_out_exp", "ease_in_out_exp"})
 	public String zoomOutTransition = "ease_out_exp";
@@ -54,31 +60,31 @@ public class ZoomConfig extends Config {
 	@Switch(title = "Scroll Zoom", description = "Scroll while zooming to zoom further.", subcategory = "Scrolling")
 	public boolean scrollZoom = true;
 
-	@Slider(title = "Scroll Step Count", description = "How many scroll steps are available.", subcategory = "Scrolling", min = 0, max = 50)
+	@Slider(title = "Scroll Step Count", description = "How many steps you can scroll in or out.", subcategory = "Scrolling", min = 0, max = 50)
 	public int scrollStepCount = 10;
 
-	@Slider(title = "Zoom Per Step", description = "Percentage zoom added per scroll step.", subcategory = "Scrolling", min = 100, max = 500)
+	@Slider(title = "Zoom Per Step", description = "The zoom multiplier applied per scroll step. 1.5x means each step zooms in 50% more.", subcategory = "Scrolling", min = 100, max = 500, formatter = PercentAsTimes.class)
 	public int zoomPerStep = 150;
 
-	@Slider(title = "Scroll Zoom Smoothness", subcategory = "Scrolling", min = 0, max = 100)
+	@Slider(title = "Scroll Zoom Smoothness", description = "Higher is smoother but slower. 0% is instant.", subcategory = "Scrolling", min = 0, max = 100, formatter = Percent.class)
 	public int scrollZoomSmoothness = 70;
 
-	@Slider(title = "Relative Sensitivity", description = "How much mouse sensitivity scales down with zoom.", subcategory = "Camera", min = 0, max = 100)
+	@Slider(title = "Relative Sensitivity", description = "How much mouse sensitivity scales down with zoom.", subcategory = "Camera", min = 0, max = 100, formatter = Percent.class)
 	public int relativeSensitivity = 100;
 
 	@Switch(title = "Relative View Bobbing", description = "Scale view bobbing down with zoom.", subcategory = "Camera")
 	public boolean relativeViewBobbing = true;
 
-	@Slider(title = "Cinematic Camera", description = "Amount of cinematic camera smoothing while zooming. 0 disables it.", subcategory = "Camera", min = 0, max = 100)
+	@Slider(title = "Cinematic Camera", description = "Amount of cinematic camera smoothing while zooming. 0 disables it.", subcategory = "Camera", min = 0, max = 100, formatter = Percent.class)
 	public int cinematicCamera = 0;
 
-	@Slider(title = "Secondary Zoom Amount", subcategory = "Secondary Zoom", min = 1, max = 50)
+	@Slider(title = "Secondary Zoom Amount", subcategory = "Secondary Zoom", min = 1, max = 50, formatter = Times.class)
 	public int secondaryZoomAmount = 4;
 
-	@Slider(title = "Secondary Zoom In Time", subcategory = "Secondary Zoom", min = 0, max = 30, step = 0.5f)
+	@Slider(title = "Secondary Zoom In Time", subcategory = "Secondary Zoom", min = 0, max = 30, step = 0.5f, formatter = Seconds.class)
 	public double secondaryZoomInTime = 10.0;
 
-	@Slider(title = "Secondary Zoom Out Time", subcategory = "Secondary Zoom", min = 0, max = 30, step = 0.5f)
+	@Slider(title = "Secondary Zoom Out Time", subcategory = "Secondary Zoom", min = 0, max = 30, step = 0.5f, formatter = Seconds.class)
 	public double secondaryZoomOutTime = 1.0;
 
 	@Switch(title = "Hide HUD On Secondary Zoom", subcategory = "Secondary Zoom")
@@ -143,6 +149,12 @@ public class ZoomConfig extends Config {
 		keybinds.addViews(tree);
 		// views are added at the end, so move these after them to keep Keybind Scrolling under Scroll Zoom
 		for (String id : new String[]{"scrollStepCount", "zoomPerStep", "scrollZoomSmoothness"}) tree.put(tree.remove(id));
+		for (String id : new String[]{"zoomKeyBehaviour", "zoomInTransition", "zoomOutTransition"}) {
+			Property<?> option = tree.getProp(id);
+			String[] values = option.getMetadata("options");
+			option.addMetadata("optionValues", Arrays.asList(values));
+			option.addMetadata("optionLabels", Arrays.stream(values).map(ZoomConfig::label).toList());
+		}
 		return tree;
 	}
 
@@ -169,5 +181,43 @@ public class ZoomConfig extends Config {
 		pending.tree.remove(OLD_SWITCH);
 		pending.save();
 		pending = null;
+	}
+
+	private static String label(String value) {
+		return Arrays.stream(value.split("_"))
+			.map(word -> word.equals("exp") ? "Exponential" : Character.toUpperCase(word.charAt(0)) + word.substring(1))
+			.collect(Collectors.joining(" "));
+	}
+
+	private static String number(double value) {
+		return new DecimalFormat("0.##", DecimalFormatSymbols.getInstance(Locale.ROOT)).format(value);
+	}
+
+	static final class Times implements ValueFormatter {
+		@Override
+		public String format(Number value) {
+			return number(value.doubleValue()) + "x";
+		}
+	}
+
+	static final class PercentAsTimes implements ValueFormatter {
+		@Override
+		public String format(Number value) {
+			return number(value.doubleValue() / 100) + "x";
+		}
+	}
+
+	static final class Seconds implements ValueFormatter {
+		@Override
+		public String format(Number value) {
+			return number(value.doubleValue()) + "s";
+		}
+	}
+
+	static final class Percent implements ValueFormatter {
+		@Override
+		public String format(Number value) {
+			return number(value.doubleValue()) + "%";
+		}
 	}
 }
