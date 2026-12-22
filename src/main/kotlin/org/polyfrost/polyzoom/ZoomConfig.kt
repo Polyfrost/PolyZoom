@@ -120,12 +120,12 @@ class ZoomConfig(@JvmField internal val keybinds: KeybindConfig) : Config("zoomi
     var spyglassSoundBehaviour = "with_overlay"
 
     @Button(title = "Default", description = "Resets every setting except your keybinds.", text = "Apply Preset", subcategory = "Presets")
-    fun defaultPreset() {
+    private fun defaultPreset() {
         applyPreset("Default", emptyMap())
     }
 
     @Button(title = "OptiFine", description = "Makes PolyZoom behave like OptiFine. Replaces every setting except your keybinds.", text = "Apply Preset", subcategory = "Presets")
-    fun optifinePreset() {
+    private fun optifinePreset() {
         applyPreset(
             "OptiFine",
             mapOf(
@@ -140,7 +140,7 @@ class ZoomConfig(@JvmField internal val keybinds: KeybindConfig) : Config("zoomi
     }
 
     @Button(title = "OK Zoomer", description = "Makes PolyZoom behave like OK Zoomer. Replaces every setting except your keybinds.", text = "Apply Preset", subcategory = "Presets")
-    fun okZoomerPreset() {
+    private fun okZoomerPreset() {
         applyPreset(
             "OK Zoomer",
             mapOf(
