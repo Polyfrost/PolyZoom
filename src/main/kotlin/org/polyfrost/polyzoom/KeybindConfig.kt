@@ -76,7 +76,9 @@ class KeybindConfig : Config("polyzoom-keybinds.json", "PolyZoom", Category.QOL)
         if (!Files.exists(file)) return false
         return try {
             Files.newBufferedReader(file).use {
-                val json = JsonParser.parseReader(it)
+                // JsonParser.parseReader needs Gson 2.8.6, newer than the Gson Minecraft 1.8.9 ships
+                @Suppress("DEPRECATION")
+                val json = JsonParser().parse(it)
                 json.isJsonObject && json.asJsonObject.has(key)
             }
         } catch (_: Exception) {
