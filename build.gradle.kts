@@ -5,7 +5,4 @@ plugins {
 
 polyfrost {
     oneconfig()
-    publishing {
-        versionNumber = "{version}"
-    }
 }
