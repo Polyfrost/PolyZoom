@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "polyzoom",
   "name": "PolyZoom",
-  "version": "${version}",
+  "version": "${mod_version}",
   "environment": "client",
   "description": "zoom",
   "authors": [
@@ -14,7 +14,10 @@
   },
   "entrypoints": {
     "client": [
-      "org.polyfrost.polyzoom.PolyZoom"
+      {
+        "adapter": "kotlin",
+        "value": "org.polyfrost.polyzoom.PolyZoom"
+      }
     ],
     "oneconfig:toggle": [
       "org.polyfrost.polyzoom.ZoomToggle"
@@ -25,7 +28,10 @@
     "polyzoom.mixins.json"
   ],
   "depends": {
-    "oneconfigv1": ">=${oneconfig_version}"
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "${minecraft_version_range}",
+    "oneconfigv1": ">=${oneconfig_version}",
+    "fabric-language-kotlin": "*"
   },
   "custom": {
     "modmenu": {

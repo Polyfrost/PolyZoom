@@ -12,13 +12,13 @@ import net.minecraft.client.Minecraft;
 
 @Mixin(Minecraft.class)
 public class MinecraftMixin {
-	@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lorg/lwjgl/input/Mouse;getEventDWheel()I"))
-	private int pz$scrollZoom(int dWheel) {
-		return PolyZoom.instance().consumeScroll(dWheel);
-	}
+    @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lorg/lwjgl/input/Mouse;getEventDWheel()I"))
+    private int polyzoom$scrollZoom(int dWheel) {
+        return PolyZoom.consumeScroll(dWheel);
+    }
 
-	@Inject(method = "tick", at = @At("RETURN"))
-	private void pz$tick(CallbackInfo ci) {
-		PolyZoom.instance().tick();
-	}
+    @Inject(method = "tick", at = @At("RETURN"))
+    private void polyzoom$tick(CallbackInfo ci) {
+        PolyZoom.tick();
+    }
 }

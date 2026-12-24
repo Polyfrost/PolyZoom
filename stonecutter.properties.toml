@@ -1,0 +1,10 @@
+mod.id = "polyzoom"
+mod.name = "PolyZoom"
+mod.version = "1.0.6"
+
+publish.modrinth = "KRkUREPv"
+publish.curseforge = ""
+publish.github = "Polyfrost/PolyZoom"
+
+["1.8.9"]
+deps.osl = "0.21.0"
