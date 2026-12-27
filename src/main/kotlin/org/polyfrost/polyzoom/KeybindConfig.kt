@@ -21,23 +21,23 @@ private val KEYS = Platform.compatibility().keys()
 private const val MOVED = "keybindScrolling"
 
 class KeybindConfig : Config("polyzoom-keybinds.json", "PolyZoom", Category.QOL) {
-    @Keybind(title = "Zoom", subcategory = "Keybinds")
+    @Keybind(title = "polyzoom.config.zoom-key", subcategory = "polyzoom.config.subcategory.keybinds")
     @JvmField
     var zoomKey: OneConfigKeybind = bind(KEYS.keyC) { PolyZoom.onZoomKey(it) }
 
-    @Keybind(title = "Secondary Zoom", subcategory = "Keybinds")
+    @Keybind(title = "polyzoom.config.secondary-zoom-key", subcategory = "polyzoom.config.subcategory.keybinds")
     @JvmField
     var secondaryZoomKey: OneConfigKeybind = bind(KEYS.keyF6) { PolyZoom.onSecondaryZoomKey(it) }
 
-    @Keybind(title = "Zoom In", subcategory = "Keybinds")
+    @Keybind(title = "polyzoom.config.zoom-in-key", subcategory = "polyzoom.config.subcategory.keybinds")
     @JvmField
     var zoomInKey: OneConfigKeybind = bind(UNBOUND) { if (it) PolyZoom.addScrollStep(1) }
 
-    @Keybind(title = "Zoom Out", subcategory = "Keybinds")
+    @Keybind(title = "polyzoom.config.zoom-out-key", subcategory = "polyzoom.config.subcategory.keybinds")
     @JvmField
     var zoomOutKey: OneConfigKeybind = bind(UNBOUND) { if (it) PolyZoom.addScrollStep(-1) }
 
-    @Switch(title = "Keybind Scrolling", description = "Use the Zoom In/Out keys instead of the scroll wheel.", subcategory = "Scrolling")
+    @Switch(title = "polyzoom.config.keybind-scrolling", description = "polyzoom.config.keybind-scrolling.description", subcategory = "polyzoom.config.subcategory.scrolling")
     @JvmField
     var keybindScrolling = false
 
