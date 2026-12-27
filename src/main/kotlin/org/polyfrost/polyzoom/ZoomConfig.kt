@@ -26,83 +26,83 @@ private var pending: ZoomConfig? = null
 private var toggleReady = false
 
 class ZoomConfig(@JvmField internal val keybinds: KeybindConfig) : Config("zoomify.json", null, "PolyZoom", Category.QOL) {
-    @Dropdown(title = "Zoom Key Behaviour", subcategory = "Keybinds", options = ["hold", "toggle"])
+    @Dropdown(title = "polyzoom.config.zoom-key-behaviour", subcategory = "polyzoom.config.subcategory.keybinds", options = ["hold", "toggle"])
     @JvmField
     var zoomKeyBehaviour = "hold"
 
-    @Slider(title = "Initial Zoom", description = "How many times closer the initial zoom is.", subcategory = "Zoom", min = 1f, max = 50f, formatter = Times::class)
+    @Slider(title = "polyzoom.config.initial-zoom", description = "polyzoom.config.initial-zoom.description", subcategory = "polyzoom.config.subcategory.zoom", min = 1f, max = 50f, formatter = Times::class)
     @JvmField
     var initialZoom = 4
 
-    @Slider(title = "Zoom In Time", description = "How long it takes to reach full zoom.", subcategory = "Zoom", min = 0f, max = 5f, step = 0.05f, formatter = Seconds::class)
+    @Slider(title = "polyzoom.config.zoom-in-time", description = "polyzoom.config.zoom-in-time.description", subcategory = "polyzoom.config.subcategory.zoom", min = 0f, max = 5f, step = 0.05f, formatter = Seconds::class)
     @JvmField
     var zoomInTime = 1.0
 
-    @Slider(title = "Zoom Out Time", description = "How long it takes to return to normal.", subcategory = "Zoom", min = 0f, max = 5f, step = 0.05f, formatter = Seconds::class)
+    @Slider(title = "polyzoom.config.zoom-out-time", description = "polyzoom.config.zoom-out-time.description", subcategory = "polyzoom.config.subcategory.zoom", min = 0f, max = 5f, step = 0.05f, formatter = Seconds::class)
     @JvmField
     var zoomOutTime = 0.5
 
-    @Dropdown(title = "Zoom In Transition", description = "How the zoom speeds up and slows down. Ease Out starts fast and ends slow.", subcategory = "Zoom", options = ["instant", "linear", "ease_in_sine", "ease_out_sine", "ease_in_out_sine", "ease_in_quad",
+    @Dropdown(title = "polyzoom.config.zoom-in-transition", description = "polyzoom.config.zoom-in-transition.description", subcategory = "polyzoom.config.subcategory.zoom", options = ["instant", "linear", "ease_in_sine", "ease_out_sine", "ease_in_out_sine", "ease_in_quad",
         "ease_out_quad", "ease_in_out_quad", "ease_in_cubic", "ease_out_cubic", "ease_in_out_cubic",
         "ease_in_exp", "ease_out_exp", "ease_in_out_exp"])
     @JvmField
     var zoomInTransition = "ease_out_exp"
 
-    @Dropdown(title = "Zoom Out Transition", description = "How the zoom speeds up and slows down. Ease Out starts fast and ends slow.", subcategory = "Zoom", options = ["instant", "linear", "ease_in_sine", "ease_out_sine", "ease_in_out_sine", "ease_in_quad",
+    @Dropdown(title = "polyzoom.config.zoom-out-transition", description = "polyzoom.config.zoom-out-transition.description", subcategory = "polyzoom.config.subcategory.zoom", options = ["instant", "linear", "ease_in_sine", "ease_out_sine", "ease_in_out_sine", "ease_in_quad",
         "ease_out_quad", "ease_in_out_quad", "ease_in_cubic", "ease_out_cubic", "ease_in_out_cubic",
         "ease_in_exp", "ease_out_exp", "ease_in_out_exp"])
     @JvmField
     var zoomOutTransition = "ease_out_exp"
 
-    @Switch(title = "Affect Hand FOV", description = "Zoom the held item along with the world.", subcategory = "Zoom")
+    @Switch(title = "polyzoom.config.affect-hand-fov", description = "polyzoom.config.affect-hand-fov.description", subcategory = "polyzoom.config.subcategory.zoom")
     @JvmField
     var affectHandFov = true
 
-    @Switch(title = "Retain Zoom Steps", description = "Keep scroll steps after letting go of the zoom key.", subcategory = "Scrolling")
+    @Switch(title = "polyzoom.config.retain-zoom-steps", description = "polyzoom.config.retain-zoom-steps.description", subcategory = "polyzoom.config.subcategory.scrolling")
     @JvmField
     var retainZoomSteps = false
 
-    @Switch(title = "Scroll Zoom", description = "Scroll while zooming to zoom further.", subcategory = "Scrolling")
+    @Switch(title = "polyzoom.config.scroll-zoom", description = "polyzoom.config.scroll-zoom.description", subcategory = "polyzoom.config.subcategory.scrolling")
     @JvmField
     var scrollZoom = true
 
-    @Slider(title = "Scroll Step Count", description = "How many steps you can scroll in or out.", subcategory = "Scrolling", min = 0f, max = 50f)
+    @Slider(title = "polyzoom.config.scroll-step-count", description = "polyzoom.config.scroll-step-count.description", subcategory = "polyzoom.config.subcategory.scrolling", min = 0f, max = 50f)
     @JvmField
     var scrollStepCount = 10
 
-    @Slider(title = "Zoom Per Step", description = "The zoom multiplier applied per scroll step. 1.5x means each step zooms in 50% more.", subcategory = "Scrolling", min = 100f, max = 500f, formatter = PercentAsTimes::class)
+    @Slider(title = "polyzoom.config.zoom-per-step", description = "polyzoom.config.zoom-per-step.description", subcategory = "polyzoom.config.subcategory.scrolling", min = 100f, max = 500f, formatter = PercentAsTimes::class)
     @JvmField
     var zoomPerStep = 150
 
-    @Slider(title = "Scroll Zoom Smoothness", description = "Higher is smoother but slower. 0% is instant.", subcategory = "Scrolling", min = 0f, max = 100f, formatter = Percent::class)
+    @Slider(title = "polyzoom.config.scroll-zoom-smoothness", description = "polyzoom.config.scroll-zoom-smoothness.description", subcategory = "polyzoom.config.subcategory.scrolling", min = 0f, max = 100f, formatter = Percent::class)
     @JvmField
     var scrollZoomSmoothness = 70
 
-    @Slider(title = "Relative Sensitivity", description = "How much mouse sensitivity scales down with zoom.", subcategory = "Camera", min = 0f, max = 100f, formatter = Percent::class)
+    @Slider(title = "polyzoom.config.relative-sensitivity", description = "polyzoom.config.relative-sensitivity.description", subcategory = "polyzoom.config.subcategory.camera", min = 0f, max = 100f, formatter = Percent::class)
     @JvmField
     var relativeSensitivity = 100
 
-    @Switch(title = "Relative View Bobbing", description = "Scale view bobbing down with zoom.", subcategory = "Camera")
+    @Switch(title = "polyzoom.config.relative-view-bobbing", description = "polyzoom.config.relative-view-bobbing.description", subcategory = "polyzoom.config.subcategory.camera")
     @JvmField
     var relativeViewBobbing = true
 
-    @Slider(title = "Cinematic Camera", description = "Amount of cinematic camera smoothing while zooming. 0 disables it.", subcategory = "Camera", min = 0f, max = 100f, formatter = Percent::class)
+    @Slider(title = "polyzoom.config.cinematic-camera", description = "polyzoom.config.cinematic-camera.description", subcategory = "polyzoom.config.subcategory.camera", min = 0f, max = 100f, formatter = Percent::class)
     @JvmField
     var cinematicCamera = 0
 
-    @Slider(title = "Secondary Zoom Amount", subcategory = "Secondary Zoom", min = 1f, max = 50f, formatter = Times::class)
+    @Slider(title = "polyzoom.config.secondary-zoom-amount", subcategory = "polyzoom.config.subcategory.secondary-zoom", min = 1f, max = 50f, formatter = Times::class)
     @JvmField
     var secondaryZoomAmount = 4
 
-    @Slider(title = "Secondary Zoom In Time", subcategory = "Secondary Zoom", min = 0f, max = 30f, step = 0.5f, formatter = Seconds::class)
+    @Slider(title = "polyzoom.config.secondary-zoom-in-time", subcategory = "polyzoom.config.subcategory.secondary-zoom", min = 0f, max = 30f, step = 0.5f, formatter = Seconds::class)
     @JvmField
     var secondaryZoomInTime = 10.0
 
-    @Slider(title = "Secondary Zoom Out Time", subcategory = "Secondary Zoom", min = 0f, max = 30f, step = 0.5f, formatter = Seconds::class)
+    @Slider(title = "polyzoom.config.secondary-zoom-out-time", subcategory = "polyzoom.config.subcategory.secondary-zoom", min = 0f, max = 30f, step = 0.5f, formatter = Seconds::class)
     @JvmField
     var secondaryZoomOutTime = 1.0
 
-    @Switch(title = "Hide HUD On Secondary Zoom", subcategory = "Secondary Zoom")
+    @Switch(title = "polyzoom.config.secondary-hide-hud-on-zoom", subcategory = "polyzoom.config.subcategory.secondary-zoom")
     @JvmField
     var secondaryHideHUDOnZoom = true
 
@@ -119,12 +119,12 @@ class ZoomConfig(@JvmField internal val keybinds: KeybindConfig) : Config("zoomi
     @JvmField
     var spyglassSoundBehaviour = "with_overlay"
 
-    @Button(title = "Default", description = "Resets every setting except your keybinds.", text = "Apply Preset", subcategory = "Presets")
+    @Button(title = "polyzoom.config.default-preset", description = "polyzoom.config.default-preset.description", text = "polyzoom.config.default-preset.text", subcategory = "polyzoom.config.subcategory.presets")
     private fun defaultPreset() {
         applyPreset("Default", emptyMap())
     }
 
-    @Button(title = "OptiFine", description = "Makes PolyZoom behave like OptiFine. Replaces every setting except your keybinds.", text = "Apply Preset", subcategory = "Presets")
+    @Button(title = "OptiFine", description = "polyzoom.config.optifine-preset.description", text = "polyzoom.config.optifine-preset.text", subcategory = "polyzoom.config.subcategory.presets")
     private fun optifinePreset() {
         applyPreset(
             "OptiFine",
@@ -139,7 +139,7 @@ class ZoomConfig(@JvmField internal val keybinds: KeybindConfig) : Config("zoomi
         )
     }
 
-    @Button(title = "OK Zoomer", description = "Makes PolyZoom behave like OK Zoomer. Replaces every setting except your keybinds.", text = "Apply Preset", subcategory = "Presets")
+    @Button(title = "OK Zoomer", description = "polyzoom.config.ok-zoomer-preset.description", text = "polyzoom.config.ok-zoomer-preset.text", subcategory = "polyzoom.config.subcategory.presets")
     private fun okZoomerPreset() {
         applyPreset(
             "OK Zoomer",
@@ -228,6 +228,8 @@ internal fun migrateEnabled(fromToggle: Boolean) {
 }
 
 private fun label(value: String): String =
-    value.split("_").joinToString(" ") { if (it == "exp") "Exponential" else it.replaceFirstChar(Char::uppercaseChar) }
+    // option values are saved as-is, so only the labels go through translation keys
+    if (value == "hold" || value == "toggle") "polyzoom.config.zoom-key-behaviour.option.$value"
+    else "polyzoom.config.transition.option." + value.replace('_', '-')
 
 private fun number(value: Double): String = DecimalFormat("0.##", DecimalFormatSymbols.getInstance(Locale.ROOT)).format(value)
