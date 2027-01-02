@@ -167,6 +167,16 @@ class ZoomConfig(@JvmField internal val keybinds: KeybindConfig) : Config("zoomi
         Notifications.success("Preset Applied", "PolyZoom applied the $name preset.")
     }
 
+    init {
+        addDependency("zoomInTime", "Zoom In Transition") {
+            if (transitionOf(zoomInTransition) == Transition.INSTANT) Property.Display.DISABLED else Property.Display.SHOWN
+        }
+        addDependency("zoomOutTime", "Zoom Out Transition") {
+            if (transitionOf(zoomOutTransition) == Transition.INSTANT) Property.Display.DISABLED else Property.Display.SHOWN
+        }
+        addDependency("keybindScrolling", "scrollZoom")
+    }
+
     override fun makeTree(): Tree? {
         val tree: Tree = super.makeTree() ?: return null
         keybinds.addViews(tree)
