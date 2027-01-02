@@ -169,10 +169,10 @@ class ZoomConfig(@JvmField internal val keybinds: KeybindConfig) : Config("zoomi
 
     init {
         addDependency("zoomInTime", "Zoom In Transition") {
-            if (zoomInTransition == "instant") Property.Display.DISABLED else Property.Display.SHOWN
+            if (transitionOf(zoomInTransition) == Transition.INSTANT) Property.Display.DISABLED else Property.Display.SHOWN
         }
         addDependency("zoomOutTime", "Zoom Out Transition") {
-            if (zoomOutTransition == "instant") Property.Display.DISABLED else Property.Display.SHOWN
+            if (transitionOf(zoomOutTransition) == Transition.INSTANT) Property.Display.DISABLED else Property.Display.SHOWN
         }
         addDependency("keybindScrolling", "scrollZoom")
     }
